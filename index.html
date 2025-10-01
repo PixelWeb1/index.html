@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Noticias Políticas — Victor de Santana Silva 3r D</title>
+  <style>
+    :root {
+      --bg: #0a1a33;      /* azul marinho bem escuro */
+      --card: #13294b;    /* tom mais claro */
+      --text: #f0f4ff;
+      --accent: #4a90ff;
+    }
+    body {
+      margin:0; font-family: Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    header {
+      background: var(--card);
+      padding:20px; text-align:center;
+      border-bottom:2px solid var(--accent);
+    }
+    header h1 { margin:0; font-size:22px; color: var(--accent); }
+    header p { margin:4px 0 0; font-size:14px; }
+    main { max-width:800px; margin:30px auto; padding:0 16px; }
+    .card {
+      background: var(--card); padding:18px; border-radius:10px;
+      margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+    h2 { color: var(--accent); margin-top:0; }
+    .small { font-size:13px; opacity:0.8; }
+    footer {
+      text-align:center; font-size:13px; margin:30px 0; color:#bbb;
+    }
+    /* Bot */
+    .bot-window {
+      background:#0f223f; border:1px solid var(--accent);
+      border-radius:10px; padding:10px; height:200px; overflow:auto;
+    }
+    .msg { margin:6px 0; padding:8px 10px; border-radius:8px; max-width:80%; }
+    .msg.user { background:#1d3d70; margin-left:auto; text-align:right; }
+    .msg.bot { background:#264d80; }
+    .bot-controls { margin-top:8px; display:flex; gap:8px; }
+    .bot-controls input {
+      flex:1; padding:8px; border-radius:6px; border:1px solid #555;
+      background:#0f223f; color:var(--text);
+    }
+    .bot-controls button {
+      background: var(--accent); border:none; border-radius:6px;
+      padding:8px 12px; color:white; cursor:pointer;
+    }
+    .avatar {
+      text-align:center; margin-bottom:8px;
+    }
+    .avatar svg { width:70px; height:70px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Noticias Políticas Recientes</h1>
+    <p>Victor de Santana Silva — Clase 3r D</p>
+  </header>
+
+  <main>
+    <!-- Noticia principal -->
+    <div class="card">
+      <h2>Cierre del gobierno en Estados Unidos</h2>
+      <p>Esta semana, el presidente de Estados Unidos advirtió sobre el riesgo de un <strong>cierre del gobierno federal</strong> debido a desacuerdos en el presupuesto. Un cierre afectaría servicios públicos y la economía del país, aumentando la presión sobre el Congreso para llegar a un acuerdo.</p>
+      <p class="small">Fuente: Reuters (noticia de esta semana sobre la advertencia presidencial y el riesgo de cierre).</p>
+    </div>
+
+    <!-- Bot mapache -->
+    <div class="card">
+      <div class="avatar">
+        <!-- Mapache azul fofo -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(2,2) scale(0.9)">
+            <ellipse cx="30" cy="38" rx="18" ry="14" fill="#ffffff"/>
+            <path d="M8 20c0-8 6-14 14-14s14 6 14 14c0 0 8 2 8 12s-8 16-8 16H10s-6-6-6-16 6-12 6-12z" fill="#4a90ff"/>
+            <circle cx="22" cy="24" r="6" fill="#0b3b6b"/>
+            <circle cx="38" cy="24" r="6" fill="#0b3b6b"/>
+            <circle cx="22" cy="26" r="2.6" fill="#fff"/>
+            <circle cx="38" cy="26" r="2.6" fill="#fff"/>
+            <path d="M24 34c2 3 8 3 10 0" stroke="#0b3b6b" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+        <div><strong>RaccoonBot</strong> — tu ayudante</div>
+      </div>
+      <div class="bot-window" id="botWindow">
+        <div class="msg bot">¡Hola! Pregúntame algo sobre la noticia.</div>
+      </div>
+      <div class="bot-controls">
+        <input id="userInput" type="text" placeholder="Escribe tu pregunta..."/>
+        <button id="sendBtn">Enviar</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Proyecto escolar de Victor de Santana Silva (3r D) — Política actual
+  </footer>
+
+  <script>
+    const respuestas = {
+      "que": "El cierre ocurre cuando no hay acuerdo en el Congreso sobre el presupuesto.",
+      "consecuencia": "Un cierre afecta servicios públicos, salarios de funcionarios y puede dañar la economía.",
+      "presidente": "El presidente advirtió que las consecuencias serían graves si no hay acuerdo.",
+      "default": "Solo sé responder sobre el cierre del gobierno en EE.UU. Pregunta por: qué es, sus consecuencias o qué dijo el presidente."
+    };
+
+    function responder(texto){
+      const t = texto.toLowerCase();
+      if(t.includes("qué") || t.includes("que es")){
+        return respuestas["que"];
+      } else if(t.includes("consecuencia")){
+        return respuestas["consecuencia"];
+      } else if(t.includes("presidente")){
+        return respuestas["presidente"];
+      } else {
+        return respuestas["default"];
+      }
+    }
+
+    function appendMsg(text, who="bot"){
+      const win = document.getElementById("botWindow");
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      win.appendChild(div);
+      win.scrollTop = win.scrollHeight;
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", ()=>{
+      const input = document.getElementById("userInput");
+      const val = input.value.trim();
+      if(!val) return;
+      appendMsg(val,"user");
+      setTimeout(()=> appendMsg(responder(val),"bot"),400);
+      input.value="";
+    });
+  </script>
+</body>
+</html>
